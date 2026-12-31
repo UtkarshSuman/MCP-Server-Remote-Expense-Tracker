@@ -46,6 +46,7 @@ from typing import Optional
 from dotenv import load_dotenv
 from fastmcp import FastMCP
 from fastmcp.exceptions import ToolError
+from fastmcp.skills.provider import SkillsDirectoryProvider
 from starlette.responses import PlainTextResponse
 
 import auth
@@ -458,6 +459,10 @@ def _budget_status(conn, user_id: str, month: str) -> list[dict]:
 # Server factory & registration
 # --------------------------------------------------------------------------- #
 def _build_mcp(transport: str) -> FastMCP:
+    skills_dir = Path(__file__).parent / "skills"
+    providers = [SkillsDirectoryProvider(skills_dir)] if skills_dir.is_dir() else []
+    if providers:
+        log.info("Loaded MCP skills from %s", skills_dir)
     return FastMCP(
         name="Expense Tracker",
         instructions=(
@@ -471,6 +476,7 @@ def _build_mcp(transport: str) -> FastMCP:
             f"happened to the category. Category policy: {CATEGORY_MODE}."
         ),
         auth=auth.build_auth_provider(transport),
+        providers=providers,
     )
 
 

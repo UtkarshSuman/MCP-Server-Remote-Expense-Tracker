@@ -6,7 +6,8 @@ A multi-tenant remote **Model Context Protocol (MCP)** server built with **FastM
 
 | File | Responsibility |
 | :--- | :--- |
-| `main.py` | FastMCP server, all expense/budget/analytics/recurring/category/CSV tools, resources, prompts, `/health`, CLI entrypoint |
+| `main.py` | FastMCP server, all expense/budget/analytics/recurring/category/CSV tools, resources, prompts, skills wiring, `/health`, CLI entrypoint |
+| `skills/` | Server-hosted MCP Skills (`SKILL.md`): `receipt-logging`, `monthly-audit`, `csv-migration` served via `SkillsDirectoryProvider` (`fastmcp>=4.2.0`) |
 | `db.py` | Multi-tenant PostgreSQL connection pool (`psycopg3`), idempotent schema bootstrap, per-user default seeding |
 | `auth.py` | Google OAuth 2.1 proxy (`GoogleProvider`) with PKCE, RFC 9728 metadata & CIMD (open multi-user by default; optional `ALLOWED_USERS`). Also supports `EXPENSE_AUTH_MODE=apikey` for local HTTP tests |
 | `Dockerfile` | Production container image for Render |
